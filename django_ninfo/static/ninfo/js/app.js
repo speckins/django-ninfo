@@ -28,7 +28,7 @@ function SingleArg($scope, $routeParams, $http, $location) {
         };
     };
     $scope.reset();
-    $http.get("/ninfo/api/plugins").success(function(data){
+    $http.get("/ninfo/api/plugins/").success(function(data) {
         $scope.plugins = data.plugins;
         $.each(data.plugins, function(i,p){
             p.checked=true;
@@ -118,7 +118,7 @@ function Multiple($scope, $routeParams, $http) {
     $scope.total = function () {
         return $scope.args.length * $scope.active_plugins().length;
     }
-    
+
     $scope.bar_success = function() {
         var pct = 100 * ($scope.status.success / $scope.total());
         return {"width": pct + "%"};
