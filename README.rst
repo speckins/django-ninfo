@@ -15,6 +15,6 @@ Quick start
 
 2. Include the polls URLconf in your project urls.py like this::
 
-      url(r'^ninfo/', include('django_ninfo.urls')),
+      path('ninfo/', include('django_ninfo.urls')),
 
-3. Run `python manage.py syncdb` to create the ninfo table models.
+3. Run `python manage.py migrate` to create the ninfo table models.
